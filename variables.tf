@@ -87,10 +87,42 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.traffic_manager_profiles : (
+        can(regex("^[-\\w._()]+$", v.resource_group_name))
+      )
+    ])
+    error_message = "[from resourcegroups.ValidateName: must match ^[-\\w._()]+$]"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.traffic_manager_profiles : (
+        contains(["Geographic", "MultiValue", "Performance", "Priority", "Subnet", "Weighted"], v.traffic_routing_method)
+      )
+    ])
+    error_message = "must be one of: Geographic, MultiValue, Performance, Priority, Subnet, Weighted"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.traffic_manager_profiles : (
+        v.dns_config.ttl >= 0 && v.dns_config.ttl <= 2147483647
+      )
+    ])
+    error_message = "must be between 0 and 2147483647"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.traffic_manager_profiles : (
         v.monitor_config.custom_header == null || alltrue([for item in v.monitor_config.custom_header : (length(item.name) > 0)])
       )
     ])
     error_message = "must not be empty"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.traffic_manager_profiles : (
+        contains(["HTTP", "HTTPS", "TCP"], v.monitor_config.protocol)
+      )
+    ])
+    error_message = "must be one of: HTTP, HTTPS, TCP"
   }
   validation {
     condition = alltrue([
@@ -127,6 +159,14 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.traffic_manager_profiles : (
+        v.profile_status == null || (contains(["Disabled", "Enabled"], v.profile_status))
+      )
+    ])
+    error_message = "must be one of: Disabled, Enabled"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.traffic_manager_profiles : (
         v.max_return == null || (v.max_return >= 1 && v.max_return <= 8)
       )
     ])
@@ -140,6 +180,6 @@ EOT
     ])
     error_message = "[from tags.Validate: invalid when len(value) > 50]"
   }
-  # Note: 12 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  # Note: 7 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 

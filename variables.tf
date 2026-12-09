@@ -24,6 +24,11 @@ Optional:
     - profile_status
     - tags
     - traffic_view_enabled
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -51,6 +56,12 @@ EOT
       timeout_in_seconds           = optional(number)
       tolerated_number_of_failures = optional(number)
     })
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([

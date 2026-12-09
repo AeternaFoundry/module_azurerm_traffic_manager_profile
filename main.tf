@@ -30,5 +30,15 @@ resource "azurerm_traffic_manager_profile" "traffic_manager_profiles" {
     timeout_in_seconds           = each.value.monitor_config.timeout_in_seconds
     tolerated_number_of_failures = each.value.monitor_config.tolerated_number_of_failures
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 

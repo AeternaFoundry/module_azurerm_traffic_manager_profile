@@ -109,7 +109,7 @@ EOT
         contains(["Geographic", "MultiValue", "Performance", "Priority", "Subnet", "Weighted"], v.traffic_routing_method)
       )
     ])
-    error_message = "must be one of: Geographic, MultiValue, Performance, Priority, Subnet, Weighted"
+    error_message = "must be one of: \"Geographic\", \"MultiValue\", \"Performance\", \"Priority\", \"Subnet\", \"Weighted\""
   }
   validation {
     condition = alltrue([
@@ -133,7 +133,7 @@ EOT
         contains(["HTTP", "HTTPS", "TCP"], v.monitor_config.protocol)
       )
     ])
-    error_message = "must be one of: HTTP, HTTPS, TCP"
+    error_message = "must be one of: \"HTTP\", \"HTTPS\", \"TCP\""
   }
   validation {
     condition = alltrue([
@@ -173,7 +173,7 @@ EOT
         v.profile_status == null || (contains(["Disabled", "Enabled"], v.profile_status))
       )
     ])
-    error_message = "must be one of: Disabled, Enabled"
+    error_message = "must be one of: \"Disabled\", \"Enabled\""
   }
   validation {
     condition = alltrue([
